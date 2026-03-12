@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Scientific Number Checker</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f8;
+    text-align:center;
+    padding:40px;
+}
+
+h1{
+    color:#333;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    width:400px;
+    margin:auto;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+input{
+    width:70%;
+    padding:10px;
+    font-size:16px;
+}
+
+button{
+    padding:10px 15px;
+    font-size:16px;
+    background:#2ecc71;
+    border:none;
+    color:white;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+button:hover{
+    background:#27ae60;
+}
+
+#result{
+    margin-top:20px;
+    font-size:18px;
+    font-weight:bold;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Scientific Notation Scanner</h1>
+
+<div class="container">
+
+<p>Input scientific number:</p>
+
+<input type="text" id="inputNumber" placeholder="Example: 2.01 × 10^3">
+
+<button onclick="checkNumber()">Run</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+function checkNumber(){
+
+    let input = document.getElementById("inputNumber").value.trim();
+
+    // regex scientific notation
+    let pattern = /^-?[1-9](\.\d+)?\s*[x×]\s*10\^-?\d+$/;
+
+    let result = document.getElementById("result");
+
+    if(pattern.test(input)){
+        result.style.color = "green";
+        result.innerHTML = "Yes, it is a scientific number";
+    } 
+    else{
+        result.style.color = "red";
+        result.innerHTML = "No, it is not a scientific number";
+    }
+
+}
+
+</script>
+
+</body>
+</html>
